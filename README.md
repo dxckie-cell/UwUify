@@ -1,6 +1,6 @@
 # UwUify for Valenced
 
-UwUifies the messages you send, like the UwUify plugins for Vencord and BetterDiscord. Links, code, mentions and emoji are left alone. Turn it on or off in the plugin settings.
+UwUifies the messages you send, like the UwUify plugins for Vencord and BetterDiscord. Links, code, mentions and emoji are left alone. Turn it on or off with /uwuify or in the plugin settings.
 
 ## Install
 

@@ -1,3 +1,4 @@
+import { ToastActionCreators } from '@valenced/discord/actions'
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { instead } from '@valenced/patcher'
@@ -13,7 +14,29 @@ interface MessageActions {
 export default plugin<{ jsonStorage: Settings }>({
 	jsonStorage: { load: true, default: DEFAULT_SETTINGS },
 	SettingsComponent,
-	start({ cleanup, jsonStorage }) {
+	start({ cleanup, jsonStorage, commands }: any) {
+		cleanup(
+			commands.commands.registerCommand({
+				name: 'uwuify',
+				description: 'Turn UwUify on or off. Leave it empty to switch.',
+				options: [
+					{
+						name: 'enabled',
+						description: 'On or off. Leave empty to switch.',
+						type: 5, // BOOLEAN
+						required: false,
+					},
+				],
+				execute: (args: { value?: boolean }[]) => {
+					const current = jsonStorage.cache?.enabled ?? DEFAULT_SETTINGS.enabled
+					const enabled = args[0]?.value ?? !current
+					jsonStorage.set({ enabled })
+					ToastActionCreators.open('uwuify-toggle', {
+						text: `UwUify is ${enabled ? 'on' : 'off'}`,
+					})
+				},
+			}),
+		)
 		cleanup(
 			getModules(withProps<MessageActions>('sendMessage', 'receiveMessage'), messages => {
 				cleanup(
