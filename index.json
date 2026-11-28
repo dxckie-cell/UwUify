@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "dxckie-cell UwUify",
+  "description": "UwUify for Valenced.",
+  "plugins": {
+    "dxckie.uwuify": {
+      "name": "UwUify",
+      "description": "UwUifies the messages you send. Turn it on or off in the plugin settings.",
+      "author": "dxckie <772390964471791630> (https://github.com/dxckie-cell \"GitHub\")",
+      "icon": "EmojiSmilingFaceWithHeartsIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://dxckie-cell.github.io/UwUify/pool/dxckie.uwuify@1.0.0.zip",
+          "sha256": "475849b76cdbf23b380b1f99612febdf39840f9b9d424e7cc152e65a8f9ce398",
+          "size": 1393,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    }
+  }
+}
