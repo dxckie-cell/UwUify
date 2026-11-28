@@ -1,0 +1,6 @@
+build/
+plugins/*/build/
+node_modules/
+published/
+releases.json
+.DS_Store
